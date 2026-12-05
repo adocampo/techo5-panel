@@ -48,6 +48,7 @@ you press **Install** on that card, or by itself at night with **Install updates
 - [docs/building.md](docs/building.md): building the APK yourself
 - [docs/plan.md](docs/plan.md): how it fits together
 - [docs/screen-protocol.md](docs/screen-protocol.md): the screen link between the app and `echod`
+- [docs/addons-android.md](docs/addons-android.md): how add-ons could run on Android (research)
 
 ## License
 
