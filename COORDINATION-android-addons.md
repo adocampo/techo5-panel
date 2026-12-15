@@ -39,6 +39,9 @@ the catalog gains a `wasm` artifact kind under a new `requires` feature (`wasm1`
   stdio transport (one line once addonapi grows the constructor). First candidate: **techo5-vass**
   (Go, API-only, already tested against the fake daemon). Add-ons that listen on ports (plex,
   netbird) stay Show-only; the Panel grays them out with the reason, as it does root add-ons.
+- **Verified 2026-12-15**: techo5-vass 0.1.5 compiles with `GOOS=wasip1 GOARCH=wasm` unchanged
+  (13.7 MB vs 10.5 MB arm64), and home faces (`face1`) are API-only too — the daemon draws their
+  looks — so they ride the same path. Details in `docs/addons-android.md`, "Re-verified 2026-12-15".
 
 ## What this repo (techo5-panel) needs
 

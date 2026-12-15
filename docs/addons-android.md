@@ -262,3 +262,28 @@ core work, and they are the same work whether the runtime is wasm or anything el
   nativeLibraryDir, like echod itself) so an interpreter bug cannot corrupt the daemon's heap.
   The wasm sandbox already contains add-ons; this is belt-and-braces for wazero itself. Cheap to
   do later; not needed to start.
+
+## Re-verified 2026-12-15, and a real add-on compiles
+
+Nothing in techo5 has moved since the first pass: `feature/addons` is still `Here = false` on the
+panel build and the setup page still shows the `web_addons_not_on_panel` line. Against the core as
+of `c8676d15`, on go1.27.5 and wazero v1.12.0:
+
+- The prototype (`tools/wasmhost`, `sh run.sh`) passes again end to end: the hello add-on completes
+  hello → command → command.reply with the real strict framing, `memhog` is refused its file open
+  and dies alone at its 20 MB cap while the host survives, and the host builds for
+  `GOOS=android GOARCH=arm64` in pure Go, no cgo.
+- The interpreter claim checked against wazero's source: `internal/platform.CompilerSupports`'s
+  platform list is linux/darwin/freebsd/netbsd/windows/dragonfly/solaris/illumos — android is not
+  in it, so panels get the interpreter with no configuration.
+- **A real published add-on compiles unchanged**: techo5-vass 0.1.5 (the Video Assistant Picker)
+  builds with `GOOS=wasip1 GOARCH=wasm` as it stands — 13.7 MB against 10.5 MB for its arm64
+  native build — and its `addon.json` asks for no root and no ports (`root: false`, `ports: []`,
+  capabilities commands/settings/screen/screen.full/keepawake, `memory_mb: 25`). It is the natural
+  first wasm artifact: API-only glue, already tested against the fake daemon. What it cannot do
+  until core grows the stdio constructor is reach the API: `addonapi.Dial` hardcodes the unix
+  socket, which is exactly the one line the proposal adds.
+- **Home faces (`face1`) ride the same path**: `screen.face` add-ons are API-only — the daemon
+  draws the looks the add-on sends — and the Panel has a screen, so a face add-on is as wasm-fit
+  as the picker. The open question for faces is interpreter speed on the oldest panels, which is
+  the scene-patching measurement already listed above.
